@@ -1,0 +1,66 @@
+<idea-plugin>
+    <id>org.inklang.intellij</id>
+    <name>Ink</name>
+    <vendor email="support@inklang.dev" url="https://inklang.dev">Inklang</vendor>
+
+    <description><![CDATA[
+    <p>Provides support for the Ink programming language.</p>
+    <p>Features:</p>
+    <ul>
+        <li>Syntax highlighting</li>
+        <li>Code completion</li>
+        <li>Live templates (snippets)</li>
+        <li>Brace matching</li>
+        <li>Comment handling</li>
+        <li>File templates</li>
+    </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Language -->
+        <language id="Ink"
+                  name="Ink"
+                  suffixes="ink"
+                  displayName="Ink"
+                  implementationClass="org.inklang.intellij.lang.InkLanguage"/>
+
+        <!-- File Type -->
+        <fileType name="Ink"
+                  implementationClass="org.inklang.intellij.file.InkFileType"
+                  fieldName="INSTANCE"
+                  language="Ink"
+                  extensions="ink"/>
+
+        <!-- Parser Definition -->
+        <lang.parserDefinition language="Ink"
+                               implementationClass="org.inklang.intellij.parser.InkParserDefinition"/>
+
+        <!-- Syntax Highlighter -->
+        <lang.syntaxHighlighterFactory language="Ink"
+                                       implementationClass="org.inklang.intellij.highlighter.InkSyntaxHighlighterFactory"/>
+
+        <!-- Color Settings Page -->
+        <colorSettingsPage implementationClass="org.inklang.intellij.highlighter.InkColorSettingsPage"/>
+
+        <!-- Commenter -->
+        <lang.commenter language="Ink"
+                        implementationClass="org.inklang.intellij.lang.InkCommenter"/>
+
+        <!-- Brace Matcher -->
+        <lang.braceMatcher language="Ink"
+                           implementationClass="org.inklang.intellij.lang.InkBraceMatcher"/>
+
+        <!-- Code Completion -->
+        <completion.contributor language="Ink"
+                                implementationClass="org.inklang.intellij.completion.InkCompletionContributor"/>
+
+        <!-- Live Templates -->
+        <defaultLiveTemplatesProvider implementation="org.inklang.intellij.templates.InkLiveTemplatesProvider"/>
+        <liveTemplateContext implementation="org.inklang.intellij.templates.InkContext"/>
+
+        <!-- File Templates -->
+        <internalFileTemplate name="Ink File"/>
+    </extensions>
+</idea-plugin>
